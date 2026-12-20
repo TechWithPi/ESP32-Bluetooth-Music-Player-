@@ -1,108 +1,121 @@
-🎧 ESP32 Bluetooth Music Player
+ESP32 Bluetooth Music Player
 
-A Smart DIY Music Player Powered by ESP32
+A DIY Digital Music Player with Bluetooth Audio, SD Card Playback and Rotary Encoder Control
 
-A feature-rich DIY music player built using the ESP32 WROOM-32 development board. This project combines SD card MP3 playback, Bluetooth audio connectivity, an OLED display, and rotary encoder controls in one compact music system.
+An ESP32-based music player designed to bring together local MP3 playback and wireless audio in a single compact system.
 
-The player supports both wired speaker output and wireless Bluetooth headphone output. It also includes a Phone Music mode, where the ESP32 works as a Bluetooth speaker.
+The project uses an ESP32 WROOM-32, OLED display, rotary encoder and Micro SD card to provide a simple interface for browsing and controlling music. It supports playback through a wired I2S audio output as well as compatible Bluetooth headphones and speakers.
+
+It also includes a Phone Music mode, allowing the ESP32 to work as a Bluetooth audio receiver for a smartphone.
 
 ---
 
-📸 Project Gallery
+Project Overview
+
+The main idea behind this project was to build a standalone music player without depending on a smartphone for local music playback.
+
+The ESP32 handles the audio processing, display interface, user input and Bluetooth communication. Music files are read from a Micro SD card, while the rotary encoder provides navigation and playback control.
+
+The interface is displayed on a 128×64 OLED screen, showing the available options and playback information.
+
+Project Gallery
 
 Main Project
 
-"Main Project" (images/main.jpg)
+"ESP32 Bluetooth Music Player" (images/main.jpg)
 
-Second Project View
+Project Overview – Second View
 
-"Second Project" (images/main2.jpg)
-
----
-
-✨ Features
-
-- 🎵 MP3 music playback from Micro SD card.
-- 🎧 Wireless Bluetooth headphone connectivity.
-- 🔊 Wired I2S speaker output.
-- 📱 Phone Music mode – ESP32 works as a Bluetooth speaker.
-- 📺 128x64 OLED display interface.
-- 🎛️ Rotary encoder for menu navigation and volume control.
-- ⏯️ Play and pause control.
-- ⏭️ Next song button.
-- ⏮️ Previous track control through player interface.
-- 📊 Music progress bar and playback information.
-- 🔄 Automatic reconnection to saved Bluetooth headphones.
-- 💾 Remembers selected mode and headphone information.
+"ESP32 Music Player Second View" (images/main2.jpg)
 
 ---
 
-🔧 Working Modes
+Features
 
-1. Music Mode
-
-Plays MP3 files directly from the SD card through a wired I2S audio output.
-
-2. Phone Music Mode
-
-The ESP32 works as a Bluetooth audio receiver. Connect your smartphone to the ESP32 and stream music wirelessly.
-
-3. Bluetooth Headphone Mode
-
-Scans for nearby Bluetooth audio devices and allows you to connect compatible Bluetooth headphones or speakers.
-
-4. Auto Connect Mode
-
-Automatically reconnects to a previously saved Bluetooth audio device.
+- MP3 playback directly from a Micro SD card.
+- Bluetooth audio output to compatible wireless headphones and speakers.
+- Phone Music mode with Bluetooth audio reception.
+- Wired audio output through an I2S DAC or amplifier.
+- 128×64 OLED display with a custom graphical interface.
+- Rotary encoder for menu navigation and volume adjustment.
+- Play and pause functionality.
+- Next-track control.
+- Track information and scrolling titles.
+- Playback progress bar and elapsed-time display.
+- Volume level indicator.
+- Automatic playback on startup in speaker mode.
+- Saved settings and Bluetooth device information using ESP32 Preferences.
 
 ---
 
-🛠️ Hardware Components Required
+Operating Modes
 
-No.| Component| Quantity
-1| ESP32 DevKit V1 (WROOM-32)| 1
-2| 0.96-inch OLED Display (SSD1306, I2C)| 1
-3| Rotary Encoder (KY-040 or compatible)| 1
-4| Micro SD Card Module| 1
-5| Micro SD Card| 1
-6| I2S DAC / Audio Amplifier Module| 1
-7| Speaker (compatible with amplifier)| 1
-8| Push Button| 1
-9| Jumper Wires| As required
-10| 5V Regulated Power Supply| 1
-11| Bluetooth Headphones / Earbuds| 1
+The project includes four main menu options.
 
-Note: The I2S DAC/amplifier and speaker are required for wired speaker output. Bluetooth audio uses the ESP32 Bluetooth functionality.
+1. Music
+
+Plays MP3 files stored on the Micro SD card through the wired I2S audio output.
+
+2. Phone Music
+
+Turns the ESP32 into a Bluetooth audio receiver. Connect a smartphone and stream audio to the ESP32.
+
+3. Bluetooth
+
+Allows the music player to scan for compatible Bluetooth audio devices and connect to a selected headphone or speaker for SD card playback.
+
+4. Headphones
+
+Provides an automatic connection mode for a previously saved Bluetooth audio device.
 
 ---
 
-📷 Hardware Gallery
+Hardware Requirements
 
-1. ESP32 Development Board
+The following components are used in this project.
 
-"ESP32 Board" (images/hardware1.jpg)
+Component| Quantity
+ESP32 DevKit V1 (WROOM-32)| 1
+0.96-inch OLED Display (SSD1306)| 1
+Rotary Encoder (KY-040)| 1
+Micro SD Card Module| 1
+Micro SD Card| 1
+I2S DAC / Audio Amplifier| 1
+Compatible Speaker| 1
+Push Button| 1
+Jumper Wires| As required
+5V Regulated Power Supply| 1
+Bluetooth Headphones / Speaker| 1
 
-2. OLED Display
+Note: Bluetooth headphones are used for wireless playback. A compatible I2S DAC or amplifier is needed for wired speaker output.
+
+Hardware Reference Images
+
+ESP32 Development Board
+
+"ESP32 Development Board" (images/hardware1.jpg)
+
+OLED Display
 
 "OLED Display" (images/hardware2.jpg)
 
-3. Rotary Encoder
+Rotary Encoder
 
 "Rotary Encoder" (images/hardware3.jpg)
 
-4. SD Card and Audio Module
+SD Card and Audio Module
 
 "SD Card and Audio Module" (images/hardware4.jpg)
 
 ---
 
-🔌 Pin Connections
+Circuit Connections
 
-The following connections are based on the actual Arduino source code.
+The following GPIO assignments are taken from the project source code.
 
 OLED Display – I2C
 
-OLED Pin| ESP32 Pin
+OLED Pin| ESP32 GPIO
 SDA| GPIO 21
 SCL| GPIO 22
 VCC| 3.3V
@@ -112,22 +125,22 @@ I2C Address: "0x3C"
 
 Rotary Encoder
 
-Encoder Pin| ESP32 Pin
+Encoder Pin| ESP32 GPIO
 CLK| GPIO 32
 DT| GPIO 33
 SW| GPIO 25
-+| 3.3V
+VCC| 3.3V
 GND| GND
 
 Next Song Button
 
-Button Connection| ESP32
+Connection| ESP32 GPIO
 Signal| GPIO 26
-Other Terminal| GND
+Other terminal| GND
 
 Micro SD Card Module – SPI
 
-SD Card Pin| ESP32 Pin
+SD Pin| ESP32 GPIO
 SCK| GPIO 18
 MISO| GPIO 19
 MOSI| GPIO 23
@@ -135,62 +148,69 @@ CS| GPIO 5
 VCC| 3.3V
 GND| GND
 
-I2S DAC / Audio Output
+I2S Audio Output
 
-I2S Signal| ESP32 Pin
+I2S Signal| ESP32 GPIO
 BCLK| GPIO 27
 LRCLK / WS| GPIO 14
-DIN| GPIO 13
+DOUT| GPIO 13
 
-Connect the DAC/amplifier output to a compatible speaker according to the module specifications.
+Connect the I2S signals to the corresponding inputs of your compatible DAC or amplifier module.
+
+Check the module's voltage requirements before connecting the power supply.
 
 ---
 
-💻 Software Requirements
+Software & Development Environment
 
-Arduino IDE Settings
+The project is developed using Arduino IDE and the ESP32 Arduino framework.
 
-- Board: ESP32 Dev Module
-- ESP32 Arduino Core: 2.0.17
-- Partition Scheme: Huge APP (3MB No OTA)
-- Upload Speed: According to your board configuration
+Board Configuration
+
+Setting| Configuration
+Board| ESP32 Dev Module
+Microcontroller| ESP32 WROOM-32
+Arduino ESP32 Core| 2.0.17
+Partition Scheme| Huge APP (3MB No OTA)
+Programming Language| C++
 
 Required Libraries
 
-Install the following libraries in Arduino IDE:
+Install the following libraries before compiling the project:
 
-1. ESP8266Audio – Version 1.9.7
-2. ESP32-A2DP by pschatzmann
-3. Adafruit SSD1306
-4. Adafruit GFX Library
+- ESP8266Audio – 1.9.7
+- ESP32-A2DP by pschatzmann
+- Adafruit SSD1306
+- Adafruit GFX Library
 
-Other required libraries such as SD, SPI, Wire, Preferences and Arduino core components are included with the ESP32 Arduino environment.
+The project also uses standard ESP32 and Arduino libraries, including SD, SPI, Wire and Preferences.
 
 ---
 
-🚀 Installation & Setup
+Installation & Upload
 
-1. Install Arduino IDE.
+Follow these steps to get the project running.
+
+1. Install Arduino IDE on your computer.
 2. Install ESP32 board support.
-3. Install all required libraries.
+3. Install the required libraries.
 4. Download or clone this repository.
 5. Open "ESP32_Music_Rotary.ino".
 6. Select ESP32 Dev Module.
-7. Select Huge APP (3MB No OTA) partition scheme.
-8. Connect your ESP32 to the computer.
+7. Select Huge APP (3MB No OTA) as the partition scheme.
+8. Connect the ESP32 to your computer using USB.
 9. Select the correct COM port.
-10. Upload the code.
+10. Compile and upload the sketch.
+
+After uploading, restart the ESP32 and check the OLED display.
 
 ---
 
-🎵 SD Card Setup
+SD Card Configuration
 
-1. Format your Micro SD card with FAT32.
-2. Copy your MP3 files to the root directory of the SD card.
-3. Insert the SD card into the module.
-4. Power on the ESP32 music player.
+Format the Micro SD card using FAT32 and place your MP3 files in the root directory.
 
-Example SD card structure:
+Example:
 
 SD Card/
 ├── Song1.mp3
@@ -198,49 +218,74 @@ SD Card/
 ├── Song3.mp3
 └── Song4.mp3
 
-The player reads MP3 files from the root directory.
+Insert the card into the SD card module before powering on the music player.
+
+The project is configured to support up to 120 tracks.
 
 ---
 
-🎛️ Controls
+User Controls
 
-Action| Function
-Rotate Encoder| Navigate menu
-Short Press| Select / OK
-Long Press| Go back / Return to menu
-Rotate in Player| Increase / Decrease volume
-Short Press in Player| Play / Pause
-Next Button| Next song
+The rotary encoder is used for menu navigation and playback control.
 
----
+Input| Function
+Rotate encoder| Navigate menu
+Short press| Select / Confirm
+Long press| Go back
+Rotate in player| Adjust volume
+Short press in player| Play / Pause
+Next button| Play next track
 
-⚙️ Technical Information
-
-- Microcontroller: ESP32 WROOM-32
-- Programming Language: C++
-- Development Environment: Arduino IDE
-- Audio Format: MP3
-- Display Resolution: 128 × 64
-- Display Communication: I2C
-- SD Card Communication: SPI
-- Wireless Audio: Bluetooth Classic A2DP
-- Audio Output: I2S
-- Settings Storage: ESP32 Preferences (NVS)
+The controls change according to the currently selected operating mode.
 
 ---
 
-⚠️ Important Notes
+Technical Details
 
-- This project is designed for the classic ESP32 WROOM-32.
-- Bluetooth Classic A2DP is required for the Bluetooth audio functionality.
-- Bluetooth headphone compatibility depends on the device and A2DP support.
-- Use the correct voltage for each hardware module.
-- Check all wiring before powering on the device.
-- A suitable I2S DAC or amplifier is required for wired speaker output.
+Parameter| Details
+Main Controller| ESP32 WROOM-32
+Display| SSD1306 OLED
+Display Resolution| 128 × 64
+Audio Format| MP3
+Storage| Micro SD
+Storage Interface| SPI
+Display Interface| I2C
+Audio Interface| I2S
+Wireless Audio| Bluetooth Classic A2DP
+Settings Storage| ESP32 Preferences / NVS
+Development Environment| Arduino IDE
 
 ---
 
-📂 Repository Structure
+Troubleshooting
+
+OLED display is not working
+
+- Check SDA and SCL connections.
+- Verify the I2C address.
+- Check the display power supply.
+
+SD card is not detected
+
+- Format the card with FAT32.
+- Check SPI wiring and CS connection.
+- Verify the SD card module voltage requirements.
+
+Bluetooth headphones are not connecting
+
+- Make sure the headphones support Bluetooth Classic A2DP.
+- Keep the headphones in pairing mode.
+- Check that the headphones are not already connected to another device.
+
+Audio is distorted or unstable
+
+- Check the audio module connections.
+- Verify the power supply.
+- Use a compatible I2S DAC or amplifier.
+
+---
+
+Repository Structure
 
 ESP32-Bluetooth-Music-Player/
 │
@@ -258,37 +303,22 @@ ESP32-Bluetooth-Music-Player/
 
 ---
 
-❤️ Support the Project
+License
 
-If you like this project:
+This project is shared under a Personal Use Only – Non-Commercial License.
 
-- ⭐ Star this repository.
-- 🍴 Fork the repository for personal experimentation.
-- Share your ideas and suggestions.
-- Follow for more DIY electronics projects.
+You may use and modify the source code for personal and educational purposes. Commercial use, selling and commercial redistribution are not permitted without prior written permission from the author.
 
----
-
-📜 License
-
-This project is licensed under a custom Personal Use Only – Non-Commercial License.
-
-You are allowed to use and modify the source code for personal and educational purposes.
-
-Commercial use, selling, and commercial redistribution are not permitted without prior written permission from the author.
-
-See the "LICENSE" file for complete terms.
+Please read the "LICENSE" file for the complete terms.
 
 ---
 
-👨‍💻 Author
+Author
 
 TechWithPi
 
-DIY Electronics | ESP32 Projects | Arduino | Embedded Systems
+An electronics and embedded systems project developed by TechWithPi.
 
-Made with ❤️ by TechWithPi.
+Thank you for checking out this project. If you find it useful, consider starring the repository.
 
-If you find this project interesting, don't forget to ⭐ Star the repository!
-
-#ESP32 #BluetoothMusicPlayer #DIYElectronics #Arduino #ESP32Projects
+Built with ESP32, curiosity and a passion for electronics.
