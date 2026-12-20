@@ -22,7 +22,9 @@ Project Gallery
 
 Main Project
 
-"ESP32 Bluetooth Music Player" (images/IMG_20261217_161450_248.jpg)
+### Main Project
+
+![ESP32 Bluetooth Music Player](images/IMG_20261217_161450_248.jpg)
 
 Project Overview – Second View
 
