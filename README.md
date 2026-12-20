@@ -28,7 +28,7 @@ Main Project
 
 Project Overview – Second View
 
-"ESP32 Music Player Second View" (images/main2.jpg)
+![ESP32 Music Player Second](images/IMG_20261217_161450_357.jpg)
 
 ---
 
