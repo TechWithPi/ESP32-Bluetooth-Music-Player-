@@ -102,7 +102,7 @@ ESP32 Development Board
 
 OLED Display
 
-"OLED Display" (images/hardware2.jpg)
+![OLED Display](images/Oled.jpg)
 
 Rotary Encoder
 
