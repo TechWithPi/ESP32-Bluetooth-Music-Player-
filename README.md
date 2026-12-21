@@ -116,6 +116,9 @@ SD Card and Audio Module
 
 Circuit Connections
 
+![daigram](images/Daigram.jpg)
+
+
 The following GPIO assignments are taken from the project source code.
 
 OLED Display – I2C
