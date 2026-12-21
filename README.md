@@ -106,11 +106,11 @@ OLED Display
 
 Rotary Encoder
 
-"Rotary Encoder" (images/hardware3.jpg)
+![Rotary Encoder](images/Encoder.jpg)
 
 SD Card and Audio Module
 
-"SD Card and Audio Module" (images/hardware4.jpg)
+![SD Card and Audio Module](images/sdcard.jpg)
 
 ---
 
