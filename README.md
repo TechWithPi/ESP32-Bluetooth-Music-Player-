@@ -98,7 +98,7 @@ Hardware Reference Images
 
 ESP32 Development Board
 
-"ESP32 Development Board" (images/hardware1.jpg)
+![ESP32 Development Board](images/Screenshot_20261221_101810_Video Player.jpg)
 
 OLED Display
 
