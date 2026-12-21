@@ -110,7 +110,7 @@ Rotary Encoder
 
 SD Card and Audio Module
 
-![SD Card and Audio Module](images/sdcard.jpg)
+![SD Card and Audio Module](images/Sdcard.jpg)
 
 ---
 
