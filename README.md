@@ -98,7 +98,7 @@ Hardware Reference Images
 
 ESP32 Development Board
 
-![ESP32 Bluetooth Music Player](images/Screenshot_20261221_101940_Video Player.jpg) 
+![ESP32 Bluetooth Music Player](images/Esp32.jpg) 
 
 OLED Display
 
